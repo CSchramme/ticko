@@ -113,7 +113,7 @@ app.post('/api/g/:guildId/panel', auth, guildAuth, async (req, res) => {
 
 app.use(express.static(fileURLToPath(new URL('../public', import.meta.url))));
 
-client.once('ready', () => {
+client.once('clientReady', () => {
   console.log(`Bot online als ${client.user.tag} auf ${client.guilds.cache.size} Servern`);
   app.listen(PORT, () => console.log(`Dashboard: ${BASE_URL}`));
 });
