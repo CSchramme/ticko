@@ -98,7 +98,12 @@ app.get('/api/g/:guildId/meta', auth, guildAuth, (req, res) => {
 app.get('/api/g/:guildId/config', auth, guildAuth, (req, res) => res.json(loadConfig(req.guild.id)));
 app.post('/api/g/:guildId/config', auth, guildAuth, (req, res) => {
   const cfg = sanitize(req.body);
-  saveConfig(req.guild.id, cfg);
+  try {
+    saveConfig(req.guild.id, cfg);
+  } catch (e) {
+    console.error(e);
+    return res.status(500).json({ error: `Speichern fehlgeschlagen: ${e.code || e.message}` });
+  }
   res.json(cfg);
 });
 

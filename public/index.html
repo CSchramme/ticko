@@ -45,7 +45,7 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const toast = (msg, ok = true) => { const t = $('#toast'); t.textContent = msg; t.style.background = ok ? 'var(--ok)' : 'var(--bad)'; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 3000); };
-const api = (path, body) => fetch(path, body ? { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) } : {}).then(async (r) => ({ ok:r.ok, status:r.status, data:await r.json() }));
+const api = (path, body) => fetch(path, body ? { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) } : {}).then(async (r) => ({ ok:r.ok, status:r.status, data:await r.json().catch(() => ({ error:`Serverfehler ${r.status}` })) }));
 const opts = (list, sel) => '<option value="">– keine –</option>' + list.map((x) => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
 
 let cfg, meta, me, base;
@@ -135,7 +135,7 @@ function collect() {
 async function save() {
   collect();
   const r = await api(`${base}/config`, cfg);
-  if (r.ok) { cfg = r.data; renderQuestions(); toast('Gespeichert'); } else toast('Fehler beim Speichern', false);
+  if (r.ok) { cfg = r.data; renderQuestions(); toast('Gespeichert'); } else toast(r.data.error || 'Fehler beim Speichern', false);
   return r.ok;
 }
 
