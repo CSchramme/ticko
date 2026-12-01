@@ -14,7 +14,7 @@ Discord-Ticket-Bot mit Web-Dashboard (Login mit Discord), für beliebig viele Se
 2. **General Information**: `logo.png` als App-Icon hochladen
 3. **Bot**: Token kopieren (→ `DISCORD_TOKEN`), **Message Content Intent** einschalten
 4. **OAuth2**: Client ID und Client Secret kopieren, unter **Redirects** eintragen:
-   `https://deine-domain.de/callback` (lokal: `http://localhost:3000/callback`)
+   `https://deine-domain.de/callback` (lokal: `http://localhost:3090/callback`)
 
 ## 2. Lokal testen (Windows)
 
@@ -22,11 +22,11 @@ Discord-Ticket-Bot mit Web-Dashboard (Login mit Discord), für beliebig viele Se
 git clone https://github.com/CSchramme/ticko.git
 cd ticko
 npm install
-copy .env.example .env   # dann .env ausfüllen, BASE_URL=http://localhost:3000
+copy .env.example .env   # dann .env ausfüllen, BASE_URL=http://localhost:3090
 npm start
 ```
 
-Dann http://localhost:3000 öffnen.
+Dann http://localhost:3090 öffnen.
 
 ## 3. Auf einem Server (VPS) betreiben
 

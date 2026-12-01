@@ -5,7 +5,7 @@ import { ChannelType, PermissionFlagsBits } from 'discord.js';
 import { client, sendPanel } from './bot.js';
 import { loadConfig, saveConfig, sanitize } from './config.js';
 
-const { DISCORD_TOKEN, CLIENT_ID, CLIENT_SECRET, BASE_URL = 'http://localhost:3000', PORT = 3000 } = process.env;
+const { DISCORD_TOKEN, CLIENT_ID, CLIENT_SECRET, BASE_URL = 'http://localhost:3090', PORT = 3090 } = process.env;
 for (const k of ['DISCORD_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET']) {
   if (!process.env[k]) throw new Error(`${k} fehlt in .env`);
 }
