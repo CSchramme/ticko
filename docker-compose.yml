@@ -3,11 +3,14 @@ services:
     build: .
     restart: unless-stopped
     env_file: .env
+    # only reachable from the VPS itself; your web server (nginx/apache) proxies the domain here
+    ports: ["127.0.0.1:${PORT:-3090}:${PORT:-3090}"]
     volumes:
       - ./data:/app/data
 
-  # HTTPS with automatic Let's Encrypt cert; set DOMAIN in .env
+  # Only if nothing else uses port 80/443: docker compose --profile caddy up -d
   caddy:
+    profiles: ["caddy"]
     image: caddy:2-alpine
     restart: unless-stopped
     ports: ["80:80", "443:443"]
